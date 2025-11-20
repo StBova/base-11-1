@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const alphabetUA = [
+    "а","б","в","г","ґ","д","е","є","ж","з",
+    "и","і","ї","й","к","л","м","н","о","п",
+    "р","с","т","у","ф","х","ц","ч","ш","щ",
+    "ь","ю","я"
+];
+
+const alphabetEN = [
+    "a","b","c","d","e","f","g","h","i","j",
+    "k","l","m","n","o","p","q","r","s","t",
+    "u","v","w","x","y","z"
+];
+
+
+let lang = prompt("UA or EN?", "UA");
+let alphabet = lang && lang.toUpperCase() === "UA" ? alphabetUA :
+               lang && lang.toUpperCase() === "EN" ? alphabetEN : null;
+if (!alphabet) {
+    alert("Unknown alphabet.");
+} else {
+    let letter = prompt("Enter a letter:", "");
+    if (!letter) {
+        alert("You entered nothing.");
+    } else {
+        letter = letter.toLowerCase();
+        let index = alphabet.indexOf(letter); 
+
+        if (index === -1) {
+            alert("There is no such letter in this alphabet.");
+        } else {
+            alert("Position: " + (+index + 1)); 
+        }
+    }
+}
+    </script>
+</body>
+</html>
